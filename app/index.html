@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Anggaran Rumah Tangga Keluarga Santoso</title>
+<meta name="description" content="Dompet Keluarga: pantau pemasukan, pengeluaran, anggaran tiap kategori, dan tujuan menabung keluarga dalam satu tempat. Data contoh keluarga di Jakarta.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#ringkasan">🏠 Dompet Keluarga</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#kategori">Anggaran</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#transaksi">Transaksi</a>
+      <a href="#tambah">+ Tambah</a>
+    </nav>
+    <span class="month-badge" id="month-label">November 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="ringkasan">
+    <div>
+      <h1>Anggaran rumah tangga, akhirnya rapi.</h1>
+      <p class="lede"><strong id="household-name">Keluarga Santoso</strong> · <span id="household-city">Jakarta Timur · 4 anggota keluarga</span>.
+      Pemasukan Rp18,5 juta sebulan, delapan kategori anggaran, empat tujuan menabung —
+      semua terlihat di satu halaman, tanpa aplikasi berbayar.</p>
+      <p class="insight" id="insight"></p>
+    </div>
+    <div class="hero-side">
+      <p class="hero-note">💡 <strong>Aturan 50/30/20:</strong> 50% kebutuhan, 30% keinginan, 20% tabungan.
+      Keluarga ini menabung 22% dari pemasukan bulan ini.</p>
+    </div>
+  </section>
+
+  <section class="summary-grid" id="summary" aria-label="Ringkasan bulan ini"></section>
+
+  <section class="two-col">
+    <article class="panel">
+      <h2>Ke mana uang pergi?</h2>
+      <p class="panel-sub">Pengeluaran November 2026 per kategori (di luar tabungan).</p>
+      <div id="donut"></div>
+    </article>
+    <article class="panel">
+      <h2>Tren 6 bulan terakhir</h2>
+      <p class="panel-sub">Pemasukan stabil Rp18,5 juta; pengeluaran naik-turun mengikuti kebutuhan sekolah dan liburan.</p>
+      <div id="trend"></div>
+    </article>
+  </section>
+
+  <section id="kategori">
+    <h2>Anggaran per kategori</h2>
+    <p class="panel-sub">Setiap kategori punya batas bulanan. Bilah hijau aman, kuning hampir habis, merah melebihi anggaran.</p>
+    <div class="grid" id="categories"></div>
+  </section>
+
+  <section id="tujuan">
+    <h2>Tujuan menabung</h2>
+    <p class="panel-sub">Menabung sedikit tiap bulan lebih mudah daripada menabung banyak sekali waktu. Ini progres keluarga Santoso.</p>
+    <div class="grid" id="goals"></div>
+  </section>
+
+  <section id="tambah" class="panel add-panel">
+    <h2>Tambah pengeluaran</h2>
+    <p class="panel-sub">Catat pengeluaran baru — langsung masuk hitungan bulan ini dan tersimpan di perangkat Anda (localStorage).</p>
+    <form id="add-form">
+      <label>Deskripsi
+        <input id="f-desc" type="text" placeholder="cth. Belanja sayur di pasar" maxlength="80" required>
+      </label>
+      <label>Jumlah (Rp)
+        <input id="f-amount" type="number" min="1000" step="500" placeholder="50000" required>
+      </label>
+      <label>Kategori
+        <select id="f-category">
+          <option value="belanja">🛒 Belanja Harian</option>
+          <option value="makan">🍜 Makan &amp; Jajan</option>
+          <option value="listrik">💡 Listrik, Air &amp; Internet</option>
+          <option value="transport">🚌 Transportasi</option>
+          <option value="pendidikan">🎒 Pendidikan Anak</option>
+          <option value="hiburan">🎬 Hiburan &amp; Rekreasi</option>
+          <option value="kesehatan">💊 Kesehatan</option>
+          <option value="tabungan">🏦 Tabungan &amp; Dana Darurat</option>
+        </select>
+      </label>
+      <label>Tanggal
+        <input id="f-date" type="date" value="2026-11-26" min="2026-11-01" max="2026-11-30">
+      </label>
+      <button type="submit">Simpan pengeluaran</button>
+    </form>
+    <p class="added-note" id="added-note" role="status"></p>
+  </section>
+
+  <section id="transaksi" class="panel">
+    <div class="tx-head">
+      <div>
+        <h2>Transaksi November 2026</h2>
+        <p class="panel-sub" id="tx-count"></p>
+      </div>
+      <label class="filter">Filter kategori
+        <select id="filter-category">
+          <option value="all">Semua kategori</option>
+        </select>
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="num">Jumlah</th></tr></thead>
+        <tbody id="tx-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel tips">
+    <h2>Tips hemat bulan ini</h2>
+    <ul>
+      <li><strong>Belanja mingguan, bukan harian:</strong> keluarga ini hemat ±Rp300 ribu/bulan sejak belanja ke pasar seminggu sekali.</li>
+      <li><strong>Bayar tagihan di awal bulan:</strong> listrik, air, dan internet dibayar tanggal 2–6, jadi tidak ada denda keterlambatan.</li>
+      <li><strong>Tabungan otomatis:</strong> Rp2 juta ditransfer ke dana darurat begitu gaji masuk — sebelum sempat terpakai.</li>
+      <li><strong>Uang jajan anak mingguan:</strong> Rp150 ribu seminggu, dibungkus di awal minggu, mengajarkan anak mengatur uangnya sendiri.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Dompet Keluarga</strong> — situs contoh anggaran rumah tangga. Data di atas adalah data contoh keluarga Santoso (Jakarta);
+    tambahkan pengeluaran Anda sendiri lewat formulir, data tersimpan di perangkat Anda.</p>
+    <p>Dibangun sebagai entri untuk kompetisi make.fun “Make the best household budget site”.</p>
+  </div>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
